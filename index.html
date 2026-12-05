@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Voice Age Calculator · Colorful & Elegant</title>
+    <!-- Font Awesome for icons (optional but adds flair) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f9e7ff 0%, #d4e0ff 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -8px rgba(86, 68, 148, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.7);
+            padding: 32px 26px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4b2e8c, #9b5de5, #f15bb5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            background: linear-gradient(135deg, #9b5de5, #f15bb5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2rem;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #5e548e;
+            margin-bottom: 24px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            opacity: 0.85;
+        }
+
+        label {
+            font-size: 1rem;
+            color: #3d2b56;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        label i {
+            color: #9b5de5;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        input[type="date"] {
+            font-size: 1rem;
+            border-radius: 60px;
+            border: 2px solid rgba(155, 93, 229, 0.3);
+            padding: 14px 18px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            color: #2e1b4f;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            cursor: pointer;
+        }
+
+        input[type="date"]:focus {
+            border-color: #9b5de5;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(155, 93, 229, 0.15);
+        }
+
+        /* Voice button */
+        .voice-btn {
+            background: linear-gradient(135deg, #f15bb5, #9b5de5);
+            border: none;
+            color: white;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin: 6px 0 12px 0;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 16px rgba(155, 93, 229, 0.25);
+            letter-spacing: 0.3px;
+        }
+
+        .voice-btn i {
+            font-size: 1.2rem;
+        }
+
+        .voice-btn:hover {
+            background: linear-gradient(135deg, #e14aa5, #8a4ad4);
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px rgba(155, 93, 229, 0.4);
+        }
+
+        .voice-btn:active {
+            transform: scale(0.98);
+        }
+
+        .voice-btn.listening {
+            animation: pulse 1.4s infinite;
+            background: linear-gradient(135deg, #ff6b6b, #c44ddb);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(241, 91, 181, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(241, 91, 181, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(241, 91, 181, 0); }
+        }
+
+        .calc-btn {
+            background: linear-gradient(135deg, #4b2e8c, #7b4be0);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 28px;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 12px 24px -8px rgba(75, 46, 140, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .calc-btn i {
+            font-size: 1.2rem;
+        }
+
+        .calc-btn:hover {
+            background: linear-gradient(135deg, #3d2375, #6a3ecf);
+            transform: scale(1.02);
+            box-shadow: 0 16px 28px -8px rgba(75, 46, 140, 0.6);
+        }
+
+        .calc-btn:active {
+            transform: scale(0.98);
+        }
+
+        .result {
+            margin-top: 28px;
+            padding: 20px 18px;
+            background: linear-gradient(135deg, #f3e8ff, #e7e0ff);
+            border-radius: 28px;
+            color: #2e1b4f;
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8), 0 6px 14px rgba(155, 93, 229, 0.12);
+            transition: all 0.2s;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .result i {
+            color: #9b5de5;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .result small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #5e548e;
+            opacity: 0.9;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #ffe5e5, #ffd9d9);
+            color: #b13b3b;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: #7f6b9e;
+            letter-spacing: 0.3px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.9;
+        }
+
+        .footer-note i {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>
+            <i class="fas fa-cake-candles"></i> Age Calculator
+        </h2>
+        <div class="subhead">✨ Voice input · colorful & elegant ✨</div>
+
+        <label for="dob">
+            <i class="fas fa-calendar-heart"></i> Date of Birth
+        </label>
+        <div class="input-group">
+            <input type="date" id="dob" max="">
+        </div>
+
+        <!-- Voice input button -->
+        <button class="voice-btn" id="voiceBtn" onclick="startVoiceInput()">
+            <i class="fas fa-microphone"></i> Speak your birth date
+        </button>
+
+        <!-- Calculate button -->
+        <button class="calc-btn" onclick="calculateAge()">
+            <i class="fas fa-wand-magic-sparkles"></i> Calculate Age
+        </button>
+
+        <!-- Result area -->
+        <div class="result" id="ageResult">
+            <i class="fas fa-star"></i>
+            <span>Your age will appear here</span>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-microphone-alt"></i> Say e.g. "May 15 1995"
+        </div>
+    </div>
+
+    <script>
+        // Set max date to today (no future dates)
+        const dobInput = document.getElementById('dob');
+        const todayStr = new Date().toISOString().split('T')[0];
+        dobInput.max = todayStr;
+
+        // Voice recognition setup
+        let recognition = null;
+        let isListening = false;
+        const voiceBtn = document.getElementById('voiceBtn');
+        const resultDiv = document.getElementById('ageResult');
+
+        // Check for Web Speech API support
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isListening = true;
+                voiceBtn.classList.add('listening');
+                voiceBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Listening...';
+                resultDiv.innerHTML = '<i class="fas fa-microphone"></i> Listening... speak clearly';
+                resultDiv.classList.remove('error-message');
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                let msg = 'Could not recognize. Try again.';
+                if (event.error === 'not-allowed') msg = 'Microphone access denied. Please allow.';
+                if (event.error === 'no-speech') msg = 'No speech detected. Try again.';
+                if (event.error === 'network') msg = 'Network issue. Check connection.';
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${msg}`;
+                resultDiv.classList.add('error-message');
+                resetVoiceButton();
+            };
+
+            recognition.onend = () => {
+                resetVoiceButton();
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                console.log('Voice transcript:', transcript);
+                processVoiceDate(transcript);
+            };
+        } else {
+            // Disable voice button if not supported
+            voiceBtn.disabled = true;
+            voiceBtn.style.opacity = '0.6';
+            voiceBtn.style.cursor = 'not-allowed';
+            voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i> Voice not supported';
+            voiceBtn.title = 'Web Speech API not available in this browser';
+        }
+
+        function resetVoiceButton() {
+            isListening = false;
+            voiceBtn.classList.remove('listening');
+            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Speak your birth date';
+        }
+
+        function startVoiceInput() {
+            if (!recognition) {
+                resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Voice recognition not supported in this browser.';
+                resultDiv.classList.add('error-message');
+                return;
+            }
+            if (isListening) {
+                recognition.stop();
+                return;
+            }
+            // Clear any previous errors
+            resultDiv.classList.remove('error-message');
+            try {
+                recognition.start();
+            } catch (err) {
+                console.error('Start error:', err);
+                resultDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not start microphone.';
+                resultDiv.classList.add('error-message');
+            }
+        }
+
+        // Helper: Parse spoken date string into a Date object
+        function parseSpokenDate(text) {
+            // Normalize: lower case, remove punctuation except spaces and slashes
+            const clean = text.toLowerCase().replace(/[^\w\s\/]/g, ' ').replace(/\s+/g, ' ').trim();
+            console.log('Cleaned text:', clean);
+
+            // Try to extract a date using several common formats
+            // Format 1: "may 15 1995" or "15 may 1995" or "15th may 1995"
+            // Format 2: "5/15/1995" or "15-05-1995"
+            // We'll use the built-in Date.parse with some nudging, but also custom month map for robustness.
+
+            const monthNames = {
+                january: 0, jan: 0,
+                february: 1, feb: 1,
+                march: 2, mar: 2,
+                april: 3, apr: 3,
+                may: 4,
+                june: 5, jun: 5,
+                july: 6, jul: 6,
+                august: 7, aug: 7,
+                september: 8, sep: 8, sept: 8,
+                october: 9, oct: 9,
+                november: 10, nov: 10,
+                december: 11, dec: 11
+            };
+
+            // Remove ordinal suffixes like "th", "st", "nd", "rd" after numbers
+            let noOrdinal = clean.replace(/(\d+)(st|nd|rd|th)/g, '$1');
+
+            // Split into tokens
+            const tokens = noOrdinal.split(' ');
+            let day = null, month = null, year = null;
+
+            // Try to identify month name and numbers
+            for (let i = 0; i < tokens.length; i++) {
+                const token = tokens[i];
+                // Check if token is a month name
+                if (monthNames.hasOwnProperty(token)) {
+                    month = monthNames[token];
+                } else if (/^\d{1,2}$/.test(token)) {
+                    const num = parseInt(token, 10);
+                    // Could be day or year (if 2-digit year)
+                    if (num >= 1 && num <= 31) {
+                        if (day === null) day = num;
+                        else if (year === null && num > 31) year = num; // but unlikely
+                    } else if (num >= 32 && num <= 99) {
+                        // likely 2-digit year, but we'll handle later
+                    } else if (num >= 1000 && num <= 2100) {
+                        year = num;
+                    }
+                } else if (/^\d{4}$/.test(token)) {
+                    const num = parseInt(token, 10);
+                    if (num >= 1000 && num <= 2100) year = num;
+                }
+            }
+
+            // If month, day, year all found -> create date
+            if (month !== null && day !== null && year !== null) {
+                // Adjust year if 2-digit: assume 1900-1999 or 2000-2099?
+                if (year < 100) {
+                    // Assume 1900-1999 if > 30 else 2000-2030 (common birth years)
+                    if (year > 30) year += 1900;
+                    else year += 2000;
+                }
+                const d = new Date(year, month, day);
+                if (!isNaN(d.getTime())) return d;
+            }
+
+            // Fallback: try using Date.parse with some common formats
+            // e.g., "may 15 1995" works in most browsers
+            let parsed = new Date(clean);
+            if (!isNaN(parsed.getTime())) return parsed;
+
+            // Try numeric formats like 15/05/1995 or 15-05-1995
+            const slashMatch = clean.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+            if (slashMatch) {
+                let [_, part1, part2, part3] = slashMatch;
+                let d = parseInt(part1, 10);
+                let m = parseInt(part2, 10) - 1; // month index
+                let y = parseInt(part3, 10);
+                if (y < 100) y += (y > 30 ? 1900 : 2000);
+                // Assume day/month/year order (common in many regions)
+                const date = new Date(y, m, d);
+                if (!isNaN(date.getTime())) return date;
+                // try month/day/year
+                const date2 = new Date(y, d-1, m+1);
+                if (!isNaN(date2.getTime())) return date2;
+            }
+
+            return null;
+        }
+
+        function processVoiceDate(transcript) {
+            const parsedDate = parseSpokenDate(transcript);
+            if (!parsedDate || isNaN(parsedDate.getTime())) {
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> Couldn't parse date from: "${transcript}". Try saying "May 15 1995".`;
+                resultDiv.classList.add('error-message');
+                return;
+            }
+
+            // Format to YYYY-MM-DD for input
+            const year = parsedDate.getFullYear();
+            const month = String(parsedDate.getMonth() + 1).padStart(2, '0');
+            const day = String(parsedDate.getDate()).padStart(2, '0');
+            const formatted = `${year}-${month}-${day}`;
+
+            // Validate not in future
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            if (parsedDate > today) {
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Date of birth cannot be in the future.`;
+                resultDiv.classList.add('error-message');
+                return;
+            }
+
+            // Set input value
+            dobInput.value = formatted;
+            resultDiv.classList.remove('error-message');
+            resultDiv.innerHTML = `<i class="fas fa-check-circle"></i> Heard: "${transcript}" <br><small>Set to ${parsedDate.toDateString()}</small>`;
+
+            // Optionally auto-calculate? For better UX, we can calculate immediately.
+            // But we'll leave it to user to click calculate, or we can call calculateAge().
+            // I'll call calculateAge() for instant feedback.
+            setTimeout(() => calculateAge(), 100);
+        }
+
+        // Core age calculation (improved to show years, months, days)
+        function calculateAge() {
+            const dobValue = dobInput.value;
+            if (!dobValue) {
+                resultDiv.innerHTML = `<i class="fas fa-calendar-exclamation"></i> Please select or speak your Date of Birth.`;
+                resultDiv.classList.add('error-message');
+                return;
+            }
+
+            const dob = new Date(dobValue);
+            const today = new Date();
+
+            // Validate date
+            if (isNaN(dob.getTime())) {
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> Invalid date. Please try again.`;
+                resultDiv.classList.add('error-message');
+                return;
+            }
+            if (dob > today) {
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Date of birth cannot be in the future.`;
+                resultDiv.classList.add('error-message');
+                return;
+            }
+
+            // Calculate precise years, months, days
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            // Adjust days if negative
+            if (days < 0) {
+                months--;
+                // Get days in the previous month (the month before today's month)
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            // Adjust months if negative
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Optional: days since last birthday (for extra detail)
+            const lastBirthday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+            if (today < lastBirthday) {
+                lastBirthday.setFullYear(today.getFullYear() - 1);
+            }
+            const oneDay = 1000 * 60 * 60 * 24;
+            const daysSinceBirthday = Math.floor((today - lastBirthday) / oneDay);
+
+            // Build elegant result
+            resultDiv.classList.remove('error-message');
+            resultDiv.innerHTML = `
+                <i class="fas fa-birthday-cake"></i>
+                <span>${years} years, ${months} months, ${days} days</span>
+                <small>(${daysSinceBirthday} days since your last birthday)</small>
+            `;
+        }
+
+        // Allow pressing Enter on input
+        dobInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') calculateAge();
+        });
+    </script>
+</body>
+</html>
